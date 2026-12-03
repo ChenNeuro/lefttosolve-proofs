@@ -33,6 +33,7 @@ Files here keep their upstream paths, so they compile against the matching `stat
 | 13 | [oeis-a081978.R1.H1](https://lefttosolve.com/p/oeis-a081978.R1.H1) | step | 20 | none |
 | 14 | [oeis-a068704.R1.H1](https://lefttosolve.com/p/oeis-a068704.R1.H1) | step | 20 | none |
 | 15 | [mo-440308.R1.H2](https://lefttosolve.com/p/mo-440308.R1.H2) | step | 24 | none |
+| 16 | [oeis-a306761.R1.H2](https://lefttosolve.com/p/oeis-a306761.R1.H2) | step | 14 | none |
 
 Receipts were issued in the site's shadow mode (a signed, timestamped record; not yet a filing).
 
@@ -190,6 +191,16 @@ H2: in a T1 space, if a real function has finitely many local maxima, each of th
 ```lean
 ∀ (X : Type) [TopologicalSpace X] [T1Space X] (f : X → ℝ),
   {z | IsLocalMax f z}.Finite → ∀ y, IsLocalMax f y → ∀ᶠ z in 𝓝[≠] y, f z < f y
+```
+
+### 16. oeis-a306761.R1.H2
+
+From [OEIS A306761](https://oeis.org/A306761): a(n) is the least k with exactly n distinct prime factors p such that the digit sum of k/p equals the digit sum of k for every p; the conjecture is 54 ∣ a(n) for n > 1. Reduction R1 (by @NOELOO6) splits it into "the least such k is even" (H1) and "every even such k is divisible by 27" (H2).
+
+H2: every even k in the set is divisible by 27. A digit sum is congruent to the number mod 9, so k/2 ≡ k (mod 9), which forces 9 ∣ k; then 3 is a prime factor, so k/3 ≡ k (mod 9), which forces 27 ∣ k.
+
+```lean
+∀ n k : ℕ, k ∈ S n → Even k → 27 ∣ k
 ```
 
 ## Checking a proof
