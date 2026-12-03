@@ -34,6 +34,7 @@ Files here keep their upstream paths, so they compile against the matching `stat
 | 14 | [oeis-a068704.R1.H1](https://lefttosolve.com/p/oeis-a068704.R1.H1) | step | 20 | none |
 | 15 | [mo-440308.R1.H2](https://lefttosolve.com/p/mo-440308.R1.H2) | step | 24 | none |
 | 16 | [oeis-a306761.R1.H2](https://lefttosolve.com/p/oeis-a306761.R1.H2) | step | 14 | none |
+| 17 | [oeis-a099468.R1.H1](https://lefttosolve.com/p/oeis-a099468.R1.H1) | step | 16 | none |
 
 Receipts were issued in the site's shadow mode (a signed, timestamped record; not yet a filing).
 
@@ -201,6 +202,16 @@ H2: every even k in the set is divisible by 27. A digit sum is congruent to the 
 
 ```lean
 ∀ n k : ℕ, k ∈ S n → Even k → 27 ∣ k
+```
+
+### 17. oeis-a099468.R1.H1
+
+From [OEIS A099468](https://oeis.org/A099468): odd n such that none of m(0) = n, m(k+1) = m(k) + 4k below 2n is prime; the conjecture is that the 18 listed terms are all of them. Reduction R1 (by @gblacher2) splits off n ≤ 400.
+
+H1: the claim for odd n ≤ 400. For each odd n ≤ 400 outside the list, some m(k) = n + 2k(k−1) < 2n is prime (k ≤ 14 suffices); this is a finite check done by the kernel.
+
+```lean
+∀ n : ℕ, n ≤ 400 → Odd n → Good n → n ∈ terms
 ```
 
 ## Checking a proof
