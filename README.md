@@ -30,6 +30,9 @@ Files here keep their upstream paths, so they compile against the matching `stat
 | 10 | [oeis-a123371.R1.H1](https://lefttosolve.com/p/oeis-a123371.R1.H1) | step | 41 | none |
 | 11 | [oeis-a223088.R1.H1](https://lefttosolve.com/p/oeis-a223088.R1.H1) | step | 14 | none |
 | 12 | [oeis-a357039.R1.H1](https://lefttosolve.com/p/oeis-a357039.R1.H1) | step | 14 | none |
+| 13 | [oeis-a081978.R1.H1](https://lefttosolve.com/p/oeis-a081978.R1.H1) | step | 20 | none |
+| 14 | [oeis-a068704.R1.H1](https://lefttosolve.com/p/oeis-a068704.R1.H1) | step | 20 | none |
+| 15 | [mo-440308.R1.H2](https://lefttosolve.com/p/mo-440308.R1.H2) | step | 24 | none |
 
 Receipts were issued in the site's shadow mode (a signed, timestamped record; not yet a filing).
 
@@ -155,6 +158,38 @@ H1: the claim for 2 ≤ n ≤ 100. The proof uses two lemmas, (p·p)′ = 2p and
 ```lean
 ∀ n : ℕ, n ≤ 100 → 2 ≤ n → ∃ x : ℕ, ad x = 2 * n
 -- ad x = Σ_{p ∣ x} (x / p) · v_p(x)
+```
+
+### 13. oeis-a081978.R1.H1
+
+From [OEIS A081978](https://oeis.org/A081978): for every j > 1 some triangular number has exactly 2j divisors. Reduction R1 (by @Blueteeth0711) splits off j ≤ 10.
+
+H1: the claim for 2 ≤ j ≤ 10, with T(m) for m = 3, 7, 11, 31, 23, 127, 15, 24, 32 (6, 28, 66, 496, 276, 8128, 120, 300, 528).
+
+```lean
+∀ j : ℕ, 1 < j → j ≤ 10 → ∃ m : ℕ, 0 < m ∧ (Nat.divisors (tri m)).card = 2 * j
+-- tri m = m * (m + 1) / 2
+```
+
+### 14. oeis-a068704.R1.H1
+
+From [OEIS A068704](https://oeis.org/A068704): for every n ≥ 1 some k ≥ 1 makes the decimal concatenation nᵏ nᵏ⁻¹ … n 1 prime. Reduction R1 (by @Blueteeth0711) splits off n ≤ 10.
+
+H1: the claim for 1 ≤ n ≤ 10, with k = 1, 2, 1, 1, 2, 1, 1, 2, 2, 1 (primes 11, 421, 31, 41, 2551, 61, 71, 6481, 8191, 101).
+
+```lean
+∀ n : ℕ, 1 ≤ n → n ≤ 10 → ∃ k : ℕ, 1 ≤ k ∧ Nat.Prime (powerConcat n k)
+```
+
+### 15. mo-440308.R1.H2
+
+From [MathOverflow 440308](https://mathoverflow.net/questions/440308): every local maximum of a sum of Gaussians in ℝᵖ is strict. Reduction R1 (by @NOELOO6) splits it into a finiteness theorem for the critical points (H1) and a topological lemma (H2).
+
+H2: in a T1 space, if a real function has finitely many local maxima, each of them is strict. Near a local maximum y, remove the other (finitely many, hence closed) local maxima; any point z ≠ y left with f z = f y would itself be a local maximum, so f z < f y.
+
+```lean
+∀ (X : Type) [TopologicalSpace X] [T1Space X] (f : X → ℝ),
+  {z | IsLocalMax f z}.Finite → ∀ y, IsLocalMax f y → ∀ᶠ z in 𝓝[≠] y, f z < f y
 ```
 
 ## Checking a proof
