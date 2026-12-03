@@ -23,6 +23,7 @@ Files here keep their upstream paths, so they compile against the matching `stat
 | 3 | [oeis-a388408.R1.H2](https://lefttosolve.com/p/oeis-a388408.R1.H2) | step | 38 | [5925](https://lefttosolve.com/r/5925) |
 | 4 | [mse-4782732](https://lefttosolve.com/p/mse-4782732) | problem | 27 | [5923](https://lefttosolve.com/r/5923) |
 | 5 | [oeis-a081352.R1.H3](https://lefttosolve.com/p/oeis-a081352.R1.H3) | step | 8 | [5926](https://lefttosolve.com/r/5926) |
+| 6 | [oeis-a092951.R1.H2](https://lefttosolve.com/p/oeis-a092951.R1.H2) | step | 16 | none |
 
 Receipts were issued in the site's shadow mode (a signed, timestamped record; not yet a filing).
 
@@ -75,6 +76,16 @@ H3: for n ≥ 4, threshold n = (n−2)(n−1) − (−1)ⁿ⁻³.
 
 ```lean
 ∀ n : ℕ, 4 ≤ n → (threshold n : ℤ) = ((n-3:ℕ)+1:ℤ)*((n-3:ℕ)+2:ℤ)-(-1:ℤ)^(n-3)
+```
+
+### 6. oeis-a092951.R1.H2
+
+From [OEIS A092951](https://oeis.org/A092951): starting from n and alternately adding the next number and subtracting the previous one, a prime always appears. Reduction R1 (by @max-otc) splits it into the number-theoretic core, that one of the sums n + k(k+1) or 2n + k² is prime (H1), and a bookkeeping fact about finite sets (H2).
+
+H2: if a finite set of natural numbers contains a prime, the largest prime in it is not 0.
+
+```lean
+∀ s : Finset ℕ, (∃ p ∈ s, Nat.Prime p) → (s.filter Nat.Prime).sup id ≠ 0
 ```
 
 ## Checking a proof
