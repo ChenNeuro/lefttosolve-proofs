@@ -35,6 +35,7 @@ Files here keep their upstream paths, so they compile against the matching `stat
 | 15 | [mo-440308.R1.H2](https://lefttosolve.com/p/mo-440308.R1.H2) | step | 24 | none |
 | 16 | [oeis-a306761.R1.H2](https://lefttosolve.com/p/oeis-a306761.R1.H2) | step | 14 | none |
 | 17 | [oeis-a099468.R1.H1](https://lefttosolve.com/p/oeis-a099468.R1.H1) | step | 16 | none |
+| 18 | [wp-de-polignac-s-conjecture.R1.H1](https://lefttosolve.com/p/wp-de-polignac-s-conjecture.R1.H1) | step | 52 | none |
 
 Receipts were issued in the site's shadow mode (a signed, timestamped record; not yet a filing).
 
@@ -212,6 +213,17 @@ H1: the claim for odd n ≤ 400. For each odd n ≤ 400 outside the list, some m
 
 ```lean
 ∀ n : ℕ, n ≤ 400 → Odd n → Good n → n ∈ terms
+```
+
+### 18. wp-de-polignac-s-conjecture.R1.H1
+
+From [Wikipedia, Polignac's conjecture](https://en.wikipedia.org/wiki/Polignac%27s_conjecture): for every even n > 0 there are infinitely many consecutive primes p, p + n. Reduction R1 (by @Oceanswave) restates it for odd primes with the gap checked only at even offsets (H2), plus the bridge H1.
+
+H1: the even-offset version implies the full one. Between an odd prime p and p + 2k, the numbers p + j with j odd are even and at least 4, so not prime; the even offsets are excluded by hypothesis, and arbitrarily large p give an infinite set.
+
+```lean
+(∀ k ≥ 1, ∀ M, ∃ p ≥ M, p odd prime, p + 2k prime, no p + 2j prime for 1 ≤ j < k) →
+  ∀ n > 0, Even n → {p | p, p + n are consecutive primes}.Infinite
 ```
 
 ## Checking a proof
