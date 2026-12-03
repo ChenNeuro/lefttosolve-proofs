@@ -25,6 +25,10 @@ Files here keep their upstream paths, so they compile against the matching `stat
 | 5 | [oeis-a081352.R1.H3](https://lefttosolve.com/p/oeis-a081352.R1.H3) | step | 8 | [5926](https://lefttosolve.com/r/5926) |
 | 6 | [oeis-a092951.R1.H2](https://lefttosolve.com/p/oeis-a092951.R1.H2) | step | 16 | none |
 | 7 | [oeis-a236573.R1.H1](https://lefttosolve.com/p/oeis-a236573.R1.H1) | step | 29 | none |
+| 8 | [oeis-a084746.R1.H1](https://lefttosolve.com/p/oeis-a084746.R1.H1) | step | 20 | none |
+| 9 | [oeis-a120934.R1.H1](https://lefttosolve.com/p/oeis-a120934.R1.H1) | step | 24 | none |
+| 10 | [oeis-a123371.R1.H1](https://lefttosolve.com/p/oeis-a123371.R1.H1) | step | 41 | none |
+| 11 | [oeis-a223088.R1.H1](https://lefttosolve.com/p/oeis-a223088.R1.H1) | step | 14 | none |
 
 Receipts were issued in the site's shadow mode (a signed, timestamped record; not yet a filing).
 
@@ -97,6 +101,48 @@ H1: the claim for n ≤ 100. No n is both at most 100 and greater than 712, so t
 
 ```lean
 ∀ n : ℕ, n ≤ 100 → 712 < n → ∃ k m : ℕ, Counted n k m
+```
+
+### 8. oeis-a084746.R1.H1
+
+From [OEIS A084746](https://oeis.org/A084746): for every n ≥ 2 there is some k ≥ 1 with nᵏ − k prime. Reduction R1 (by @Blueteeth0711) splits off the range n ≤ 10.
+
+H1: the claim for 2 ≤ n ≤ 10, with k = 2, 1, 1, 2, 1, 2, 1, 2, 3 (primes 2, 2, 3, 23, 5, 47, 7, 79, 997).
+
+```lean
+∀ n : ℕ, 2 ≤ n → n ≤ 10 → ∃ k : ℕ, 0 < k ∧ (n ^ k - k).Prime
+```
+
+### 9. oeis-a120934.R1.H1
+
+From [OEIS A120934](https://oeis.org/A120934): for every n ≥ 1 there is a prime p such that the interval [p, p + log p] contains exactly n primes. Reduction R1 (by @goldjoshua81-dev) splits off n ≤ 3.
+
+H1: the claim for 1 ≤ n ≤ 3, with p = 2, 11, 457. The proof bounds ⌊log p⌋ using 2.7182818283 < e < 2.7182818286.
+
+```lean
+∀ n : ℕ, 1 ≤ n → n ≤ 3 → ∃ p : ℕ, Nat.Prime p ∧ primesInLogInterval p = n
+-- primesInLogInterval p = card {q ∈ [p, p + ⌊log p⌋] | q prime}
+```
+
+### 10. oeis-a123371.R1.H1
+
+From [OEIS A123371](https://oeis.org/A123371): for every n ≥ 1 there is some k > 1 with 1 + Σᵢ₌₁ᵏ i²ⁿ⁻¹ prime. Reduction R1 splits off n ≤ 4.
+
+H1: the claim for 1 ≤ n ≤ 4, with k = 3, 3, 3, 4 (primes 7, 37, 277, 18701).
+
+```lean
+∀ n : ℕ, 1 ≤ n → n ≤ 4 → ∃ k : ℕ, 1 < k ∧ (1 + ∑ i ∈ Finset.Icc 1 k, i ^ (2 * n - 1)).Prime
+```
+
+### 11. oeis-a223088.R1.H1
+
+From [OEIS A223088](https://oeis.org/A223088): the trajectory of 82 under the amusical permutation f (f(n) = 3n/2 for even n, (3n+1)/4 or (3n−1)/4 for odd n) never returns to 82. Reduction R1 (by @gblacher2) splits off the first 300 terms.
+
+H1: a(n) ≠ 82 for 2 ≤ n ≤ 300, checked by computation in the Lean kernel.
+
+```lean
+∀ n : ℕ, n ≤ 300 → 2 ≤ n → a n ≠ a 1
+-- a n = f^[n - 1] 82
 ```
 
 ## Checking a proof
