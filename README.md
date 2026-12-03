@@ -24,6 +24,7 @@ Files here keep their upstream paths, so they compile against the matching `stat
 | 4 | [mse-4782732](https://lefttosolve.com/p/mse-4782732) | problem | 27 | [5923](https://lefttosolve.com/r/5923) |
 | 5 | [oeis-a081352.R1.H3](https://lefttosolve.com/p/oeis-a081352.R1.H3) | step | 8 | [5926](https://lefttosolve.com/r/5926) |
 | 6 | [oeis-a092951.R1.H2](https://lefttosolve.com/p/oeis-a092951.R1.H2) | step | 16 | none |
+| 7 | [oeis-a236573.R1.H1](https://lefttosolve.com/p/oeis-a236573.R1.H1) | step | 29 | none |
 
 Receipts were issued in the site's shadow mode (a signed, timestamped record; not yet a filing).
 
@@ -86,6 +87,16 @@ H2: if a finite set of natural numbers contains a prime, the largest prime in it
 
 ```lean
 ∀ s : Finset ℕ, (∃ p ∈ s, Nat.Prime p) → (s.filter Nat.Prime).sup id ≠ 0
+```
+
+### 7. oeis-a236573.R1.H1
+
+From [OEIS A236573](https://oeis.org/A236573) (conjecture of Zhi-Wei Sun): every n > 712 can be written as n = k + m with k, m > 0 such that p = 2k + φ(m) − 1, prime(p + 2) + 2 and 2n − p are all prime. Reduction R1 splits the range at n = 100.
+
+H1: the claim for n ≤ 100. No n is both at most 100 and greater than 712, so this part holds vacuously.
+
+```lean
+∀ n : ℕ, n ≤ 100 → 712 < n → ∃ k m : ℕ, Counted n k m
 ```
 
 ## Checking a proof
