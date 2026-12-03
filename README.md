@@ -36,6 +36,7 @@ Files here keep their upstream paths, so they compile against the matching `stat
 | 16 | [oeis-a306761.R1.H2](https://lefttosolve.com/p/oeis-a306761.R1.H2) | step | 14 | none |
 | 17 | [oeis-a099468.R1.H1](https://lefttosolve.com/p/oeis-a099468.R1.H1) | step | 16 | none |
 | 18 | [wp-de-polignac-s-conjecture.R1.H1](https://lefttosolve.com/p/wp-de-polignac-s-conjecture.R1.H1) | step | 52 | none |
+| 19 | [oeis-a154404.R1.H1](https://lefttosolve.com/p/oeis-a154404.R1.H1) | step | 18 | none |
 
 Receipts were issued in the site's shadow mode (a signed, timestamped record; not yet a filing).
 
@@ -224,6 +225,16 @@ H1: the even-offset version implies the full one. Between an odd prime p and p +
 ```lean
 (∀ k ≥ 1, ∀ M, ∃ p ≥ M, p odd prime, p + 2k prime, no p + 2j prime for 1 ≤ j < k) →
   ∀ n > 0, Even n → {p | p, p + n are consecutive primes}.Infinite
+```
+
+### 19. oeis-a154404.R1.H1
+
+From [OEIS A154404](https://oeis.org/A154404): every n > 4 is an odd prime plus a Fibonacci number F(s), s ≥ 2, plus a Catalan number C(t), t ≥ 1 (Hou and Zeng). Reduction R1 (by @gblacher2) splits off n ≤ 200.
+
+H1: the claim for 5 ≤ n ≤ 200. Each n gets an explicit triple: an offset o = F(s) + C(t) in {2, …, 10, 13, …, 19} with n − o an odd prime.
+
+```lean
+∀ n : ℕ, n ≤ 200 → 4 < n → 0 < a n
 ```
 
 ## Checking a proof
