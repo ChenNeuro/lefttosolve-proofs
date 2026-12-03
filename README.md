@@ -29,6 +29,7 @@ Files here keep their upstream paths, so they compile against the matching `stat
 | 9 | [oeis-a120934.R1.H1](https://lefttosolve.com/p/oeis-a120934.R1.H1) | step | 24 | none |
 | 10 | [oeis-a123371.R1.H1](https://lefttosolve.com/p/oeis-a123371.R1.H1) | step | 41 | none |
 | 11 | [oeis-a223088.R1.H1](https://lefttosolve.com/p/oeis-a223088.R1.H1) | step | 14 | none |
+| 12 | [oeis-a357039.R1.H1](https://lefttosolve.com/p/oeis-a357039.R1.H1) | step | 14 | none |
 
 Receipts were issued in the site's shadow mode (a signed, timestamped record; not yet a filing).
 
@@ -143,6 +144,17 @@ H1: a(n) ≠ 82 for 2 ≤ n ≤ 300, checked by computation in the Lean kernel.
 ```lean
 ∀ n : ℕ, n ≤ 300 → 2 ≤ n → a n ≠ a 1
 -- a n = f^[n - 1] 82
+```
+
+### 12. oeis-a357039.R1.H1
+
+From [OEIS A357039](https://oeis.org/A357039): for every n ≥ 2 the equation x′ = 2n has a solution, where x′ is the arithmetic derivative. Reduction R1 (by @vince-gonzalez) splits off n ≤ 100.
+
+H1: the claim for 2 ≤ n ≤ 100. The proof uses two lemmas, (p·p)′ = 2p and (p·q)′ = p + q for distinct primes p, q. The witnesses are 2·2 and 3·3 for n = 2, 3, and for n ≥ 4 a product p·q of distinct primes with p + q = 2n (a Goldbach partition of 2n).
+
+```lean
+∀ n : ℕ, n ≤ 100 → 2 ≤ n → ∃ x : ℕ, ad x = 2 * n
+-- ad x = Σ_{p ∣ x} (x / p) · v_p(x)
 ```
 
 ## Checking a proof
